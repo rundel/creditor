@@ -81,8 +81,12 @@ edits, adjusted for whatever others have done since.
 \item \code{doc_undo_manager()} creates an undo manager for \code{doc}.
 \item \code{undo()} and \code{redo()} step backward and forward. If there is no
 step to take they do nothing, or with \code{strict = TRUE} raise an
-error.
+error. A step whose changes have all since been overwritten by
+other replicas would change nothing, so it is skipped and the
+next step is taken in the same call.
 \item \code{can_undo()} and \code{can_redo()} report whether a step is available.
+A step that would be skipped still counts, so \code{can_undo()} can be
+\code{TRUE} when \code{undo()} would change nothing.
 \item \code{undo_count()} and \code{redo_count()} return the number of steps
 available.
 \item \code{undo_group()} evaluates \code{code} and records all the changes it
