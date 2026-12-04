@@ -48,7 +48,7 @@ doc = loro_doc()
 text_insert(doc, 1, "a")
 frontiers = doc_frontiers(doc)
 frontiers
-#> <loro_frontiers> 0@15603926720029133701
+#> <loro_frontiers> 0@13702334486864251514
 
 saved = unclass(frontiers)
 identical(as_frontiers(saved), frontiers)

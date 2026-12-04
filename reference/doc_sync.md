@@ -160,9 +160,9 @@ doc_import(b, bytes)
 doc_import_status(b)
 #> $success
 #> # A tibble: 1 × 3
-#>   peer                start   end
-#>   <chr>               <int> <int>
-#> 1 4632308450064580166     5    11
+#>   peer                 start   end
+#>   <chr>                <int> <int>
+#> 1 17203869073169512958     5    11
 #> 
 #> $pending
 #> # A tibble: 0 × 3

@@ -6,8 +6,12 @@ edits, adjusted for whatever others have done since.
 doc_undo_manager() creates an undo manager for doc.
 undo() and redo() step backward and forward. If there is no
 step to take they do nothing, or with strict = TRUE raise an
-error.
+error. A step whose changes have all since been overwritten by
+other replicas would change nothing, so it is skipped and the
+next step is taken in the same call.
 can_undo() and can_redo() report whether a step is available.
+A step that would be skipped still counts, so can_undo() can be
+TRUE when undo() would change nothing.
 undo_count() and redo_count() return the number of steps
 available.
 undo_group() evaluates code and records all the changes it
@@ -39,8 +43,12 @@ edits, adjusted for whatever others have done since.
 doc_undo_manager() creates an undo manager for doc.
 undo() and redo() step backward and forward. If there is no
 step to take they do nothing, or with strict = TRUE raise an
-error.
+error. A step whose changes have all since been overwritten by
+other replicas would change nothing, so it is skipped and the
+next step is taken in the same call.
 can_undo() and can_redo() report whether a step is available.
+A step that would be skipped still counts, so can_undo() can be
+TRUE when undo() would change nothing.
 undo_count() and redo_count() return the number of steps
 available.
 undo_group() evaluates code and records all the changes it
@@ -108,8 +116,12 @@ replicas are never undone: an undo reverses only this replica's own
 edits, adjusted for whatever others have done since.</p><ul><li><p><code>doc_undo_manager()</code> creates an undo manager for <code>doc</code>.</p></li>
 <li><p><code>undo()</code> and <code>redo()</code> step backward and forward. If there is no
 step to take they do nothing, or with <code>strict = TRUE</code> raise an
-error.</p></li>
-<li><p><code>can_undo()</code> and <code>can_redo()</code> report whether a step is available.</p></li>
+error. A step whose changes have all since been overwritten by
+other replicas would change nothing, so it is skipped and the
+next step is taken in the same call.</p></li>
+<li><p><code>can_undo()</code> and <code>can_redo()</code> report whether a step is available.
+A step that would be skipped still counts, so <code>can_undo()</code> can be
+<code>TRUE</code> when <code>undo()</code> would change nothing.</p></li>
 <li><p><code>undo_count()</code> and <code>redo_count()</code> return the number of steps
 available.</p></li>
 <li><p><code>undo_group()</code> evaluates <code>code</code> and records all the changes it

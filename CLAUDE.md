@@ -133,7 +133,13 @@ package.
   labels the commits made by undo and redo with origin `"undo"`.
 - Undo is a plain `ExternalPtr<UndoManager>`; `undo` / `redo` return
   whether anything changed. Loro clears the undo and redo stacks on
-  checkout.
+  checkout. Since Loro 1.20 one `undo` / `redo` call skips steps that
+  would change nothing (their edits were overwritten by other peers) and
+  performs the first one with an effect, so
+  [`can_undo()`](https://rundel.github.io/creditor/reference/undo.md)
+  can be true while
+  [`undo()`](https://rundel.github.io/creditor/reference/undo.md)
+  returns false.
 - Sync extras in `lib.rs`: `loro_doc_export_impl` also handles
   `shallow_snapshot` (encoded frontiers in `since`); imports return an
   `ImportStatus` converted by `status_to_r` to column-wise `success` /

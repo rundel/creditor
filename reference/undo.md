@@ -8,9 +8,14 @@ edits, adjusted for whatever others have done since.
 - `doc_undo_manager()` creates an undo manager for `doc`.
 
 - `undo()` and `redo()` step backward and forward. If there is no step
-  to take they do nothing, or with `strict = TRUE` raise an error.
+  to take they do nothing, or with `strict = TRUE` raise an error. A
+  step whose changes have all since been overwritten by other replicas
+  would change nothing, so it is skipped and the next step is taken in
+  the same call.
 
-- `can_undo()` and `can_redo()` report whether a step is available.
+- `can_undo()` and `can_redo()` report whether a step is available. A
+  step that would be skipped still counts, so `can_undo()` can be `TRUE`
+  when `undo()` would change nothing.
 
 - `undo_count()` and `redo_count()` return the number of steps
   available.
