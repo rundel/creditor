@@ -123,6 +123,31 @@ test_that("undo keeps edits from other replicas", {
   expect_identical(text_get(text), "REMOTE ")
 })
 
+test_that("undo skips steps that other replicas have overwritten", {
+  a = loro_doc(peer_id = 1)
+  manager = doc_undo_manager(a, merge_interval = 0)
+  map_set(a, x = 1)
+  doc_commit(a)
+  map_set(a, y = 1)
+  doc_commit(a)
+
+  b = doc_fork(a)
+  map_set(b, y = 2)
+  doc_merge(a, b)
+  expect_identical(undo_count(manager), 2L)
+
+  undo(manager)
+  expect_identical(doc_value(a), list(map = list(y = 2)))
+  expect_false(can_undo(manager))
+
+  map_set(a, z = 1)
+  doc_commit(a)
+  doc_merge(a, doc_fork(a) |> map_set(z = 2))
+  expect_true(can_undo(manager))
+  expect_error(undo(manager, strict = TRUE), "nothing to undo")
+  expect_false(can_undo(manager))
+})
+
 test_that("undo delivers events and syncs like an edit", {
   a = loro_doc(peer_id = 1)
   b = loro_doc(peer_id = 2)
