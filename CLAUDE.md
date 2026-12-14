@@ -151,10 +151,11 @@ package.
   [`doc_diff()`](https://rundel.github.io/creditor/reference/history.md)
   is lossy: child containers appear by value).
 - More Loro behaviors worked around: unparseable JSON passed to
-  `import_json_updates` surfaces an unrelated “no active undo group”
-  error, so the JSON is converted to a `JsonSchema` first and a clear
-  error raised; `LoroList::pop` returns a child container as a bare id,
-  so `loro_list_pop_impl` reads the deep value before deleting;
+  `import_json_updates` gives only a bare `InvalidJsonSchema` error
+  (before 1.21, an unrelated “no active undo group” one), so the JSON is
+  converted to a `JsonSchema` first and a clear error raised;
+  `LoroList::pop` returns a child container as a bare id, so
+  `loro_list_pop_impl` reads the deep value before deleting;
   `ensure_mergeable_*` on a key that already holds a mergeable container
   of another type silently creates a second container under the same
   key, so `loro_map_ensure_container_impl` checks the existing type
